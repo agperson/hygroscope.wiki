@@ -15,9 +15,10 @@ Hygroscope must be run within a directory that is structured as a hygroscopic te
 This directory is used to hold saved paramsets.  It may be empty but must be present.  Contents of this directory should probably not be checked into Git.
 
 ### payload
-This directory is optional.  If it is present, Hygroscope will zip its contents and upload them to S3. Two parameters will be generated and automatically passed to your template if the template defines them:
-- `HygroscopePayload`<br>
-   The URL path to the location in the S3 bucket where the timestamped payload is stored. The template must further create an instance profile with access to this location.
+This directory is optional.  If it is present, Hygroscope will zip its contents and upload them to S3. Parameters will be generated and automatically passed to your template if the template defines them:
+- `HygroscopePayloadBucket`<br>
+- `HygroscopePayloadKey`<br>
+   The bucket name and object key (URL path) to the location of the timestamped payload. The template must further create an instance profile with access to this location.
 - `HygroscopePayloadSignedUrl`<br>
    A signed, time-limited URL (default 1 hour) for accessing the payload from anywhere without additional authentication.
 
